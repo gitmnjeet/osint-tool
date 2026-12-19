@@ -6,6 +6,7 @@ from sqlalchemy import func, or_, select, text
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session, selectinload
 
+from app.core.encryption import decrypt_text
 from app.core.exceptions import AppException
 from app.models.audit_log import AuditLog
 from app.models.enums import (
@@ -778,7 +779,9 @@ def get_evidence_raw_response(
         },
     )
     db.commit()
-    return OsintRawResponseSchema.model_validate(raw_rec)
+    schema = OsintRawResponseSchema.model_validate(raw_rec)
+    schema.raw_body = decrypt_text(raw_rec.raw_body)
+    return schema
 
 
 def list_evidence_lookup_attempts(

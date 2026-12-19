@@ -236,7 +236,7 @@ def test_timeline_event_retrieval_ordering_utc_and_no_duplicates(client, db_sess
         f"/api/investigations/{inv_id}/correlations/{rel_id}/review",
         json={
             "review_status": "CONFIRMED",
-            "reason": "Verified independent DNS and RDAP records resolve identically.",
+            "review_notes": "Verified independent DNS and RDAP records resolve identically.",
         },
         headers=admin_hdrs,
     )

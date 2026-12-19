@@ -68,6 +68,8 @@ def update_user_status(
         )
 
     target.is_active = is_active
+    if not is_active:
+        target.token_version = int(target.token_version or 1) + 1
     record_audit_event(
         db,
         user_id=admin_user.id,

@@ -14,6 +14,7 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.encryption import decrypt_text
 from app.core.exceptions import AppException
 from app.models.report import InvestigationReport
 from app.models.user import User
@@ -100,6 +101,12 @@ def export_investigation_report(
         )
 
     sanitized_report = _sanitize_evidence_data(report.report_data or {})
+    decrypted_notes = decrypt_text(report.analyst_notes)
+    if isinstance(sanitized_report.get("analyst_notes_and_conclusion"), dict):
+        sanitized_report["analyst_notes_and_conclusion"] = {
+            **sanitized_report["analyst_notes_and_conclusion"],
+            "analyst_notes": decrypted_notes,
+        }
     exported_utc = normalize_utc_timestamp(datetime.now(timezone.utc))
     safe_ref = investigation.case_reference.lower()
 
@@ -124,7 +131,7 @@ def export_investigation_report(
             "status": report.status,
             "generated_at_utc": normalize_utc_timestamp(report.generated_at_utc),
             "exported_at_utc": exported_utc,
-            "analyst_notes": report.analyst_notes,
+            "analyst_notes": decrypted_notes,
             "evidence_integrity": sanitized_report.get("integrity_and_limitations", {}),
             "sections": sanitized_report,
         }

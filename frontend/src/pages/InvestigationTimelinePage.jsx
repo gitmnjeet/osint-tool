@@ -330,37 +330,42 @@ export function InvestigationTimelinePage() {
             <StatCard
               title="Total Events"
               value={summary?.total_events ?? 0}
-              subtitle={`${summary?.events_by_category?.INVESTIGATION ?? 0} case lifecycle events`}
+              caption={`${summary?.events_by_category?.INVESTIGATION ?? 0} case lifecycle events`}
               icon={Clock}
               accent="purple"
+              isDemo={false}
             />
             <StatCard
               title="Evidence Events"
               value={summary?.events_by_category?.EVIDENCE ?? 0}
-              subtitle="Ledger, verify & checkpoints"
+              caption="Ledger, verify & checkpoints"
               icon={ShieldCheck}
               accent="green"
+              isDemo={false}
             />
             <StatCard
               title="OSINT Events"
               value={summary?.events_by_category?.OSINT ?? 0}
-              subtitle="Lookups, failures & raw captures"
+              caption="Lookups, failures & raw captures"
               icon={Globe}
               accent="purple"
+              isDemo={false}
             />
             <StatCard
               title="Correlation & Review"
               value={summary?.events_by_category?.CORRELATION ?? 0}
-              subtitle="Runs, links & analyst decisions"
+              caption="Runs, links & analyst decisions"
               icon={GitCompare}
               accent="magenta"
+              isDemo={false}
             />
             <StatCard
               title="Analyst Activity"
               value={summary?.events_by_category?.ANALYST_ACTIVITY ?? 0}
-              subtitle="Reports, exports & APK analysis"
+              caption="Reports, exports & APK analysis"
               icon={FileText}
               accent="pink"
+              isDemo={false}
             />
           </div>
 

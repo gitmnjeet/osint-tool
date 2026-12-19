@@ -5,22 +5,42 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+_INSECURE_DEFAULT_SECRETS = {
+    "",
+    "dev-only-change-before-production",
+    "replace-with-a-secure-random-secret-key",
+    "changeme",
+    "secret",
+}
+
+
 class Settings(BaseSettings):
     """Application settings loaded from environment variables and .env file."""
 
     app_name: str = Field(default="TraceSutra API", alias="APP_NAME")
     app_env: str = Field(default="development", alias="APP_ENV")
     app_version: str = Field(default="0.1.0", alias="APP_VERSION")
+    debug: bool = Field(default=False, alias="DEBUG")
     database_url: str = Field(default="sqlite:///./tracesutra.db", alias="DATABASE_URL")
     secret_key: str = Field(default="dev-only-change-before-production", alias="SECRET_KEY")
     frontend_origin: str = Field(
         default="http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174",
         alias="FRONTEND_ORIGIN",
     )
+    allowed_hosts: str = Field(default="*", alias="ALLOWED_HOSTS")
+    enable_api_docs: bool | None = Field(default=None, alias="ENABLE_API_DOCS")
+    max_request_body_bytes: int = Field(default=10_485_760, alias="MAX_REQUEST_BODY_BYTES")
+
     jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+    jwt_issuer: str = Field(default="tracesutra", alias="JWT_ISSUER")
+    jwt_audience: str = Field(default="tracesutra-api", alias="JWT_AUDIENCE")
     access_token_expire_minutes: int = Field(default=60, alias="ACCESS_TOKEN_EXPIRE_MINUTES")
     auth_cookie_name: str = Field(default="tracesutra_access_token", alias="AUTH_COOKIE_NAME")
     auth_cookie_secure: bool | None = Field(default=None, alias="AUTH_COOKIE_SECURE")
+
+    field_encryption_key: str = Field(default="", alias="FIELD_ENCRYPTION_KEY")
+    field_encryption_required: bool = Field(default=False, alias="FIELD_ENCRYPTION_REQUIRED")
+
     auth_rate_limit_max_attempts: int = Field(default=10, alias="AUTH_RATE_LIMIT_MAX_ATTEMPTS")
     auth_rate_limit_window_seconds: int = Field(default=60, alias="AUTH_RATE_LIMIT_WINDOW_SECONDS")
     identifier_rate_limit_max_attempts: int = Field(
@@ -69,6 +89,11 @@ class Settings(BaseSettings):
         default=2000, alias="COPILOT_MAX_MESSAGE_CHARS"
     )
 
+    retention_archived_case_days: int = Field(default=365, alias="RETENTION_ARCHIVED_CASE_DAYS")
+    retention_raw_osint_days: int = Field(default=180, alias="RETENTION_RAW_OSINT_DAYS")
+    retention_revoked_tokens_days: int = Field(default=7, alias="RETENTION_REVOKED_TOKENS_DAYS")
+    retention_rate_limit_days: int = Field(default=2, alias="RETENTION_RATE_LIMIT_DAYS")
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -77,10 +102,26 @@ class Settings(BaseSettings):
     )
 
     @property
+    def is_production(self) -> bool:
+        return self.app_env.strip().lower() == "production"
+
+    @property
+    def docs_enabled(self) -> bool:
+        if self.enable_api_docs is not None:
+            return self.enable_api_docs
+        return not self.is_production
+
+    @property
     def cors_origins(self) -> List[str]:
         """Parse comma-separated CORS origins into a clean list."""
         origins = [origin.strip() for origin in self.frontend_origin.split(",") if origin.strip()]
         return origins or ["http://localhost:5173"]
+
+    @property
+    def trusted_hosts(self) -> List[str]:
+        """Parse comma-separated allowed Host headers."""
+        hosts = [h.strip() for h in self.allowed_hosts.split(",") if h.strip()]
+        return hosts or ["*"]
 
     @property
     def database_backend(self) -> str:
@@ -92,7 +133,26 @@ class Settings(BaseSettings):
         """Use Secure cookies in production unless explicitly overridden."""
         if self.auth_cookie_secure is not None:
             return self.auth_cookie_secure
-        return self.app_env.strip().lower() == "production"
+        return self.is_production
+
+    def validate_production_readiness(self) -> None:
+        """Fail fast if unsafe defaults are used while APP_ENV=production."""
+        if not self.is_production:
+            return
+        if self.debug:
+            raise ValueError("DEBUG must be false when APP_ENV=production.")
+        if self.secret_key.strip() in _INSECURE_DEFAULT_SECRETS or len(self.secret_key.strip()) < 32:
+            raise ValueError(
+                "SECRET_KEY must be at least 32 characters and non-default in production."
+            )
+        if "*" in self.trusted_hosts:
+            raise ValueError("ALLOWED_HOSTS must not contain wildcard '*' in production.")
+        if "*" in self.cors_origins:
+            raise ValueError("FRONTEND_ORIGIN must not use wildcard '*' in production.")
+        if self.field_encryption_required and not self.field_encryption_key.strip():
+            raise ValueError(
+                "FIELD_ENCRYPTION_KEY must be set when FIELD_ENCRYPTION_REQUIRED=true."
+            )
 
 
 @lru_cache

@@ -1364,7 +1364,7 @@ def get_investigation_timeline(
 ) -> TimelineListResponse:
     """Retrieve normalized, chronologically sorted, RBAC-scoped timeline events."""
     investigation = _get_investigation_or_404(db, investigation_id)
-    _ensure_can_view(db, investigation, current_user)
+    _ensure_can_view(investigation, current_user)
 
     normalized_sort = (sort_order or "desc").strip().lower()
     if normalized_sort not in {"asc", "desc"}:
@@ -1439,7 +1439,7 @@ def get_timeline_event_detail(
 ) -> TimelineEventDetailResponse:
     """Return full authorized metadata for a specific timeline event inside an investigation."""
     investigation = _get_investigation_or_404(db, investigation_id)
-    _ensure_can_view(db, investigation, current_user)
+    _ensure_can_view(investigation, current_user)
 
     all_events = _collect_investigation_events(db, investigation)
     target = next((ev for ev in all_events if ev.event_id == event_id), None)

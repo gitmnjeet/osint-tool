@@ -4,6 +4,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from app.core.encryption import decrypt_text, encrypt_text
 from app.core.exceptions import AppException
 from app.models.apk_analysis import APKAnalysis
 from app.models.correlation import CorrelationRelationship, CorrelationWarning
@@ -417,13 +418,15 @@ def generate_investigation_report(
         if payload.title and payload.title.strip()
         else f"{investigation.case_reference} Investigation Report"
     )
+    clean_notes = payload.analyst_notes.strip()
+    encrypted_notes = encrypt_text(clean_notes)
     sections = _compile_report_sections(
         db,
         investigation,
         current_user,
         report_title=report_title,
         report_status=payload.status,
-        analyst_notes=payload.analyst_notes.strip(),
+        analyst_notes=encrypted_notes,
         generated_at=now,
     )
 
@@ -432,7 +435,7 @@ def generate_investigation_report(
         created_by=current_user.id,
         title=report_title,
         status=payload.status,
-        analyst_notes=payload.analyst_notes.strip(),
+        analyst_notes=encrypted_notes,
         report_data=sections,
         generated_at_utc=now,
     )
@@ -562,7 +565,19 @@ def get_report_detail(
             message="Investigation report not found in this case.",
         )
 
-    return ReportDetailResponse.model_validate(row)
+    detail = ReportDetailResponse.model_validate(row)
+    decrypted_notes = decrypt_text(row.analyst_notes)
+    detail.analyst_notes = decrypted_notes
+    if isinstance(detail.report_data, dict):
+        data_copy = dict(detail.report_data)
+        sec = data_copy.get("analyst_notes_and_conclusion")
+        if isinstance(sec, dict):
+            data_copy["analyst_notes_and_conclusion"] = {
+                **sec,
+                "analyst_notes": decrypted_notes,
+            }
+        detail.report_data = data_copy
+    return detail
 
 
 def update_investigation_report(
@@ -599,11 +614,12 @@ def update_investigation_report(
         if isinstance(updated_data.get("cover"), dict):
             updated_data["cover"] = {**updated_data["cover"], "report_status": row.status}
     if payload.analyst_notes is not None:
-        row.analyst_notes = payload.analyst_notes.strip()
+        encrypted_notes = encrypt_text(payload.analyst_notes.strip())
+        row.analyst_notes = encrypted_notes
         if isinstance(updated_data.get("analyst_notes_and_conclusion"), dict):
             updated_data["analyst_notes_and_conclusion"] = {
                 **updated_data["analyst_notes_and_conclusion"],
-                "analyst_notes": row.analyst_notes,
+                "analyst_notes": encrypted_notes,
             }
 
     row.report_data = updated_data

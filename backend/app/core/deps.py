@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.exceptions import AppException
-from app.core.security import decode_access_token
+from app.core.security import decode_access_token, is_token_revoked
 from app.db.session import get_db
 from app.models.enums import UserRole
 from app.models.user import User
@@ -38,10 +38,17 @@ def get_current_user(
     token: str = Depends(extract_access_token),
     db: Session = Depends(get_db),
 ) -> User:
-    """Resolve and validate the currently authenticated active user."""
+    """Resolve and validate the currently authenticated active user and token revocation state."""
     payload = decode_access_token(token)
-    subject = payload.get("sub")
+    jti = str(payload.get("jti") or "")
+    if is_token_revoked(db, jti):
+        raise AppException(
+            status_code=401,
+            code="TOKEN_REVOKED",
+            message="Session has been revoked. Please sign in again.",
+        )
 
+    subject = payload.get("sub")
     try:
         user_id = int(subject)
     except (TypeError, ValueError) as exc:
@@ -57,6 +64,14 @@ def get_current_user(
             status_code=401,
             code="INVALID_TOKEN",
             message="Authentication credentials are no longer valid.",
+        )
+
+    token_ver = payload.get("ver")
+    if token_ver is not None and int(token_ver) != int(user.token_version or 1):
+        raise AppException(
+            status_code=401,
+            code="TOKEN_REVOKED",
+            message="Session invalidated due to account security update. Please sign in again.",
         )
 
     return user

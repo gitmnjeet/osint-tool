@@ -75,3 +75,25 @@ class LogoutResponse(BaseModel):
     """Confirmation payload on session logout."""
 
     message: str
+
+
+class ChangePasswordRequest(BaseModel):
+    """Authenticated password change payload validating password strength."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_new_password_strength(cls, value: str) -> str:
+        if not any(ch.isalpha() for ch in value) or not any(ch.isdigit() for ch in value):
+            raise ValueError("New password must include at least one letter and one number.")
+        return value
+
+
+class ChangePasswordResponse(BaseModel):
+    """Confirmation response after password rotation and session invalidation."""
+
+    message: str

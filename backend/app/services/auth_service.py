@@ -1,12 +1,19 @@
+from typing import Any, Dict, Optional
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import AppException
-from app.core.security import create_access_token, hash_password, verify_password
+from app.core.security import (
+    create_access_token,
+    hash_password,
+    revoke_token,
+    verify_password,
+)
 from app.models.enums import UserRole
 from app.models.user import User
-from app.schemas.auth import LoginRequest, RegisterRequest
+from app.schemas.auth import ChangePasswordRequest, LoginRequest, RegisterRequest
 from app.services.audit_service import record_audit_event
 
 
@@ -27,6 +34,7 @@ def register_user(db: Session, payload: RegisterRequest) -> User:
         # Public registration always assigns INVESTIGATOR; never trust client role values.
         role=UserRole.INVESTIGATOR.value,
         is_active=True,
+        token_version=1,
     )
     db.add(user)
 
@@ -74,7 +82,11 @@ def authenticate_user(db: Session, payload: LoginRequest) -> tuple[User, str, in
             message="Invalid email or password.",
         )
 
-    token, expires_in = create_access_token(subject=str(user.id), role=user.role)
+    token, expires_in = create_access_token(
+        subject=str(user.id),
+        role=user.role,
+        token_version=int(user.token_version or 1),
+    )
     record_audit_event(
         db,
         user_id=user.id,
@@ -85,3 +97,40 @@ def authenticate_user(db: Session, payload: LoginRequest) -> tuple[User, str, in
     )
     db.commit()
     return user, token, expires_in
+
+
+def change_user_password(
+    db: Session,
+    current_user: User,
+    payload: ChangePasswordRequest,
+    current_token_payload: Optional[Dict[str, Any]] = None,
+) -> None:
+    """Update password hash, revoke active token, and bump token_version to invalidate all prior sessions."""
+    if not verify_password(payload.current_password, current_user.password_hash):
+        raise AppException(
+            status_code=401,
+            code="INVALID_CREDENTIALS",
+            message="Current password is incorrect.",
+        )
+
+    if verify_password(payload.new_password, current_user.password_hash):
+        raise AppException(
+            status_code=400,
+            code="PASSWORD_UNCHANGED",
+            message="New password must differ from your current password.",
+        )
+
+    current_user.password_hash = hash_password(payload.new_password)
+    current_user.token_version = int(current_user.token_version or 1) + 1
+    if current_token_payload:
+        revoke_token(db, current_token_payload, reason="password_change")
+
+    record_audit_event(
+        db,
+        user_id=current_user.id,
+        action="PASSWORD_CHANGED",
+        resource_type="user",
+        resource_id=current_user.id,
+        details={"token_version": current_user.token_version},
+    )
+    db.commit()

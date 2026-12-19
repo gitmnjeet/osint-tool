@@ -29,6 +29,14 @@ export function AuthProvider({ children }) {
     refreshUser();
   }, [refreshUser]);
 
+  useEffect(() => {
+    const handleAuthExpired = () => {
+      setUser(null);
+    };
+    window.addEventListener("tracesutra:auth-expired", handleAuthExpired);
+    return () => window.removeEventListener("tracesutra:auth-expired", handleAuthExpired);
+  }, []);
+
   const login = useCallback(async (credentials) => {
     const data = await loginAccount(credentials);
     setUser(data.user);

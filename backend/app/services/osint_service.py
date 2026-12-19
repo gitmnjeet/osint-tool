@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.config import Settings
+from app.core.encryption import decrypt_text, encrypt_text
 from app.core.exceptions import AppException
 from app.models.enums import (
     IdentifierType,
@@ -320,7 +321,7 @@ def run_osint_lookup(
                 response_format=capture.response_format,
                 content_type=capture.content_type,
                 http_status_code=capture.http_status_code,
-                raw_body=capture.raw_body,
+                raw_body=encrypt_text(capture.raw_body),
                 response_sha256=capture.response_sha256,
                 original_byte_size=capture.original_byte_size,
                 stored_byte_size=capture.stored_byte_size,
@@ -479,4 +480,6 @@ def get_osint_raw_response(
         },
     )
     db.commit()
-    return OsintRawResponseSchema.model_validate(raw_rec)
+    schema = OsintRawResponseSchema.model_validate(raw_rec)
+    schema.raw_body = decrypt_text(raw_rec.raw_body)
+    return schema

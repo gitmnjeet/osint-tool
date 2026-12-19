@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.core.exceptions import AppException
-from app.core.rate_limit import SlidingWindowRateLimiter
+from app.core.rate_limit import PersistentSlidingWindowRateLimiter
 from app.models.copilot import CopilotMessage
 from app.models.user import User
 from app.schemas.copilot import (
@@ -18,7 +18,7 @@ from app.services.copilot.provider_base import ExternalHttpCopilotProvider
 from app.services.copilot.response_validator import validate_copilot_output
 from app.services.investigation_service import _ensure_can_view, _get_investigation_or_404
 
-copilot_rate_limiter = SlidingWindowRateLimiter()
+copilot_rate_limiter = PersistentSlidingWindowRateLimiter(namespace="copilot:")
 
 
 def get_copilot_status(
@@ -48,12 +48,13 @@ def get_copilot_status(
     )
 
 
-def _enforce_copilot_rate_limit(user_id: int) -> None:
+def _enforce_copilot_rate_limit(db: Session, user_id: int) -> None:
     settings = get_settings()
     copilot_rate_limiter.check(
-        key=f"copilot:{user_id}",
+        key=f"user:{user_id}",
         max_attempts=settings.copilot_rate_limit_max_attempts,
         window_seconds=settings.copilot_rate_limit_window_seconds,
+        db=db,
     )
 
 
@@ -82,7 +83,7 @@ def _execute_copilot_turn(
 
     investigation = _get_investigation_or_404(db, investigation_id)
     _ensure_can_view(investigation, current_user)
-    _enforce_copilot_rate_limit(current_user.id)
+    _enforce_copilot_rate_limit(db, current_user.id)
 
     context = build_copilot_context(db, investigation)
     raw_output = ExternalHttpCopilotProvider().generate(clean_q, context)

@@ -41,11 +41,14 @@ from app.models.investigation import Investigation
 from app.models.investigation_identifier import InvestigationIdentifier
 from app.models.investigation_member import InvestigationMember
 from app.models.osint_lookup import OsintLookup, OsintLookupResult, OsintRawResponse
+from app.models.security import RateLimitEntry, RevokedToken
 from app.models.user import User
 
 __all__ = [
     "Base",
     "User",
+    "RevokedToken",
+    "RateLimitEntry",
     "Investigation",
     "InvestigationMember",
     "InvestigationIdentifier",
