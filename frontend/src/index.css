@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-ts-bg: #08070C;
+  --color-ts-card: #17151B;
+  --color-ts-secondary: #241D2B;
+  --color-ts-accent: #8B5CF6;
+  --color-ts-accent-secondary: #A855F7;
+  --color-ts-magenta: #D946EF;
+  --color-ts-pink: #EC4899;
+  --color-ts-yellow: #F5B942;
+  --color-ts-orange: #F59E0B;
+  --color-ts-text: #F5F3F7;
+  --color-ts-muted: #96919F;
+  --color-ts-border: #303039;
+  --color-ts-success: #22C55E;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #08070C;
+    color: #F5F3F7;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.ts-app-backdrop {
+  background-color: #08070C;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(236, 72, 153, 0.08), transparent 36%),
+    radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.06), transparent 45%);
+}
+
+.ts-glass-card {
+  background: linear-gradient(180deg, rgba(23, 21, 27, 0.92) 0%, rgba(23, 21, 27, 0.78) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #303039;
+}
+
+.ts-glass-secondary {
+  background: linear-gradient(180deg, rgba(36, 29, 43, 0.85) 0%, rgba(23, 21, 27, 0.85) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #303039;
+}
+
+.ts-nav-active {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.22) 0%, rgba(168, 85, 247, 0.08) 100%);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 0 18px -4px rgba(139, 92, 246, 0.35);
+}
+
+.ts-btn-primary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 65%, #D946EF 100%);
+  box-shadow: 0 0 20px -6px rgba(139, 92, 246, 0.6);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.ts-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 24px -4px rgba(168, 85, 247, 0.7);
+}
+
+.ts-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08070C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303039;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484256;
+}
