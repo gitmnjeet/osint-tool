@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Shield, Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Waypoints, Shield, Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export function LoginPage() {
@@ -35,7 +35,9 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       await login({ email: trimmedEmail, password });
-      const destination = location.state?.from?.pathname || "/";
+      const from = location.state?.from;
+      const caseId = new URLSearchParams(from?.search).get("investigationId");
+      const destination = (from?.pathname || "/") + (/^[1-9]\d*$/.test(caseId)?"?investigationId="+caseId:"");
       navigate(destination, { replace: true });
     } catch (err) {
       setError(err.message || "Unable to sign in. Please check your credentials.");
@@ -65,6 +67,9 @@ export function LoginPage() {
           Authenticate to access authorized investigations and case ledgers.
         </p>
 
+        <a href="/TraceSutra-Demo.html" target="_blank" rel="noreferrer" className="mt-5 flex items-center gap-3 rounded-xl border border-violet-400/25 bg-violet-500/10 p-3 text-sm text-violet-200 hover:border-violet-400">
+          <Waypoints size={22}/><span><b>Explore a sample case ↗</b><small className="block text-slate-300">Offline demo · No account required</small></span>
+        </a>
         {registrationNotice && (
           <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#22C55E]/35 bg-[#22C55E]/10 px-3.5 py-3 text-xs text-[#22C55E]">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />

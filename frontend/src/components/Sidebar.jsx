@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
+  Waypoints,
   FolderSearch,
   ScanSearch,
   Radar,
@@ -28,6 +29,7 @@ export const NAV_GROUPS = [
     items: [
       { label: "Overview", path: "/", icon: LayoutDashboard },
       { label: "Investigations", path: "/investigations", icon: FolderSearch },
+      { label: "Case review", path: "/review", icon: Waypoints },
       { label: "Identifier Analyzer", path: "/analyzer", icon: ScanSearch },
       { label: "OSINT Lookup", path: "/osint", icon: Radar },
       {
@@ -40,13 +42,11 @@ export const NAV_GROUPS = [
         label: "Cross-Case Intelligence",
         path: "/cross-case",
         icon: Network,
-        isNew: true,
       },
       {
         label: "Investigation Timeline",
         path: "/timeline",
         icon: Clock,
-        isNew: true,
       },
     ],
   },
@@ -60,7 +60,6 @@ export const NAV_GROUPS = [
         label: "Investigation Quality",
         path: "/quality",
         icon: Award,
-        isNew: true,
       },
       { label: "Reports", path: "/reports", icon: FileText },
       { label: "AI Copilot", path: "/copilot", icon: Sparkles },
@@ -84,6 +83,13 @@ export const NAV_ITEMS = NAV_GROUPS.flatMap((group) =>
     groupLabel: group.displayLabel,
   }))
 );
+
+const caseTools = new Set(["/review","/analyzer","/osint","/correlations","/graph","/timeline","/quality","/evidence","/reports","/apk-analysis","/copilot"]);
+
+export function casePath(path, { pathname, search }) {
+  const id = pathname.match(/^\/investigations\/(\d+)(?:\/|$)/)?.[1] || new URLSearchParams(search).get("investigationId");
+  return caseTools.has(path) && /^[1-9]\d*$/.test(id) ? path+"?investigationId="+id : path;
+}
 
 export function isNavItemActive(path, pathname) {
   if (path === "/") {
@@ -130,7 +136,8 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
 }) {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
 
   const renderNavLinks = (isCollapsed = false, onItemClick) => (
     <nav
@@ -152,9 +159,10 @@ export function Sidebar({
             return (
               <Link
                 key={path}
-                to={path}
+                to={casePath(path,location)}
                 onClick={onItemClick}
-                title={isCollapsed ? label : undefined}
+                aria-label={label}
+                title={label}
                 aria-current={active ? "page" : undefined}
                 className={`group flex items-center gap-3 rounded-xl border px-3 py-2 min-h-[42px] text-[13px] font-medium transition-all duration-150 ${
                   isCollapsed ? "justify-center px-2" : ""
@@ -240,9 +248,9 @@ export function Sidebar({
               {collapsed ? "TS" : "TraceSutra Web"}
             </div>
             {!collapsed && (
-              <p className="mt-0.5 text-[11px] text-[#96919F]">
-                14-module OSINT architecture
-              </p>
+              <a className="mt-0.5 text-xs text-violet-200 hover:underline" href="/TraceSutra-Demo.html" target="_blank" rel="noreferrer">
+                Open the offline demo ↗
+              </a>
             )}
           </div>
         </div>
@@ -281,9 +289,7 @@ export function Sidebar({
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A855F7]">
                   TraceSutra Web
                 </div>
-                <p className="mt-0.5 text-[11px] text-[#96919F]">
-                  14-module OSINT architecture
-                </p>
+                <a className="mt-0.5 text-xs text-violet-200 hover:underline" href="/TraceSutra-Demo.html" target="_blank" rel="noreferrer">Open the offline demo ↗</a>
               </div>
             </div>
           </aside>

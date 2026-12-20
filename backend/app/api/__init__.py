@@ -4,6 +4,7 @@ from app.api.routes import (
     apk_analysis,
     audit,
     auth,
+    case_review,
     copilot,
     correlations,
     cross_case,
@@ -38,3 +39,4 @@ api_router.include_router(copilot.router)
 api_router.include_router(users.router)
 api_router.include_router(retention.router)
 api_router.include_router(audit.router)
+api_router.include_router(case_review.router)

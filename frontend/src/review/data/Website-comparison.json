@@ -1,0 +1,114 @@
+{
+  "case_id": "BERN",
+  "purpose": "Compare transcribed website fields. Times refer to transcription.",
+  "status": "Offline training draft",
+  "findings": [
+    {
+      "id": "B01",
+      "a": "code",
+      "b": "phone",
+      "label": "Verified information",
+      "relation": "lists host",
+      "reason": "The public ROR example lists this host in its website field.",
+      "evidence": {
+        "B01": "/website"
+      },
+      "families": [
+        "ror"
+      ],
+      "rule": "public/website",
+      "subject": "ROR",
+      "object": "www.unibe.ch"
+    },
+    {
+      "id": "B02",
+      "a": "desk",
+      "b": "phone",
+      "label": "Verified information",
+      "relation": "lists host",
+      "reason": "The Wikidata website property P856 contains this host.",
+      "evidence": {
+        "B02": "/website"
+      },
+      "families": [
+        "wikidata"
+      ],
+      "rule": "public/website",
+      "subject": "Wikidata",
+      "object": "www.unibe.ch"
+    },
+    {
+      "id": "B03",
+      "a": "code",
+      "b": "desk",
+      "label": "Matching indicator",
+      "relation": "shares a host with",
+      "reason": "Both extracts list www.unibe.ch. ROR links to Wikidata Q659080. The records may share an origin, so independence remains unknown.",
+      "evidence": {
+        "B01": "/website",
+        "B02": "/website"
+      },
+      "families": [
+        "ror",
+        "wikidata"
+      ],
+      "rule": "public/same-host",
+      "subject": "ROR",
+      "object": "Wikidata"
+    }
+  ],
+  "sources": [
+    {
+      "id": "B01",
+      "status": "ok",
+      "source": "ror",
+      "source_url": "https://ror.readme.io/docs/ror-data-structure",
+      "parameters": {
+        "example": "University of Bern",
+        "field": "links of type website"
+      },
+      "collected_utc": "2026-12-19T10:04:22Z",
+      "body": {
+        "website": "https://www.unibe.ch"
+      },
+      "source_field": "links[type=website].value",
+      "connector_version": "teaching-extract/1",
+      "digest": "851ae76aa58635e5c1d4156cf20416a15981463548111ff5dc8f082bd2eaeaeb"
+    },
+    {
+      "id": "B02",
+      "status": "ok",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q659080",
+      "parameters": {
+        "entity": "Q659080",
+        "field": "P856"
+      },
+      "collected_utc": "2026-12-19T10:04:22Z",
+      "body": {
+        "website": "https://www.unibe.ch/"
+      },
+      "source_field": "P856",
+      "connector_version": "teaching-extract/1",
+      "digest": "1c411dca4e01a855e1b12f4feea1126407d427dae7a45209bc2c3b2d08c2d34c"
+    }
+  ],
+  "gaps": [],
+  "nodes": {
+    "code": {
+      "title": "ROR",
+      "kind": "registry",
+      "value": "ROR"
+    },
+    "desk": {
+      "title": "Wikidata",
+      "kind": "registry",
+      "value": "Wikidata"
+    },
+    "phone": {
+      "title": "www.unibe.ch",
+      "kind": "domain",
+      "value": "www.unibe.ch"
+    }
+  }
+}

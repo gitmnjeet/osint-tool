@@ -1,13 +1,11 @@
+import { CaseSearch } from "./CaseSearch";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Menu,
-  Search,
-  Bell,
   ChevronDown,
   User,
   Settings,
-  ShieldAlert,
   LogOut,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -16,17 +14,10 @@ export function TopNavbar({ pageTitle, breadcrumbs = [], onOpenMobileMenu }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-
-  const toggleNotifications = () => {
-    setNotificationsOpen((prev) => !prev);
-    setProfileOpen(false);
-  };
 
   const toggleProfile = () => {
     setProfileOpen((prev) => !prev);
-    setNotificationsOpen(false);
   };
 
   const handleLogout = async () => {
@@ -65,7 +56,7 @@ export function TopNavbar({ pageTitle, breadcrumbs = [], onOpenMobileMenu }) {
                 const isLast = idx === arr.length - 1;
                 return (
                   <span key={`${crumb}-${idx}`} className="flex items-center gap-1.5 min-w-0">
-                    {idx > 0 && <span className="shrink-0">/</span>}
+                    {idx > 0 && <span className="hidden shrink-0 sm:inline">/</span>}
                     <span
                       className={
                         isLast
@@ -86,56 +77,8 @@ export function TopNavbar({ pageTitle, breadcrumbs = [], onOpenMobileMenu }) {
         </div>
       </div>
 
-      {/* Right: Global search + notifications + user profile */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        <div className="relative hidden md:block w-64 lg:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#96919F]" />
-          <input
-            type="search"
-            readOnly
-            aria-label="Global search preview"
-            placeholder="Search cases, indicators... (UI)"
-            className="h-10 w-full rounded-xl border border-[#303039] bg-[#17151B] pl-9 pr-14 text-xs text-[#F5F3F7] placeholder-[#96919F] focus:border-[#8B5CF6] focus:outline-none"
-          />
-          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-[#303039] bg-[#241D2B] px-1.5 py-0.5 text-[10px] font-mono text-[#96919F]">
-            Ctrl K
-          </span>
-        </div>
-
-        {/* Visual-only Notifications */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={toggleNotifications}
-            aria-label="Notifications"
-            aria-expanded={notificationsOpen}
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#303039] bg-[#17151B] text-[#96919F] transition-colors hover:border-[#8B5CF6]/50 hover:text-[#F5F3F7] cursor-pointer"
-          >
-            <Bell className="h-4 w-4" />
-            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#EC4899]" />
-          </button>
-
-          {notificationsOpen && (
-            <div className="ts-glass-card absolute right-0 mt-2 w-72 rounded-2xl p-4 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-[#303039] pb-2.5">
-                <span className="text-xs font-semibold text-[#F5F3F7]">
-                  Notifications
-                </span>
-                <span className="rounded bg-[#241D2B] px-1.5 py-0.5 text-[10px] text-[#96919F]">
-                  UI Preview
-                </span>
-              </div>
-              <div className="mt-3 flex items-start gap-2.5 text-xs text-[#96919F]">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#A855F7]" />
-                <p className="leading-relaxed">
-                  Real-time OSINT alert notifications will connect in upcoming
-                  phases.
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-
+        <CaseSearch/>
         {/* Authenticated User Profile Dropdown */}
         <div className="relative">
           <button

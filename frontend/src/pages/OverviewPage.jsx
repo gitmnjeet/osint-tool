@@ -131,6 +131,27 @@ export function OverviewPage() {
     0
   );
 
+  if (!error && !loading && !summary.total_investigations) {
+    return <div className="mx-auto max-w-4xl space-y-7 py-5 sm:py-10">
+      <div className="rounded-3xl border border-violet-400/25 bg-gradient-to-br from-violet-500/15 to-slate-950/50 p-7 sm:p-12">
+        <FolderSearch className="mb-7 text-violet-300" size={36}/>
+        <p className="text-xs font-semibold tracking-widest text-violet-300">TRACESUTRA</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{canCreate?"Start your first investigation":"Your case workspace"}</h1>
+        <p className="mt-4 max-w-xl text-slate-300">{canCreate?"Open a case for authorized work, or try the sample investigation to see how a shared website can lead to a misleading conclusion.":"No cases are available for your account. Explore the sample while you wait for access."}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          {canCreate&&<button onClick={()=>setCreateModalOpen(true)} className="ts-btn-primary flex cursor-pointer items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"><Plus size={17}/>New Investigation</button>}
+          <a href="/TraceSutra-Demo.html" target="_blank" rel="noreferrer" className="rounded-xl border border-slate-600 px-4 py-3 text-sm font-semibold hover:border-violet-300">Explore a sample case ↗</a>
+        </div>
+      </div>
+      <ol className="grid gap-6 sm:grid-cols-3">
+        {[[ScanSearch,"Add an identifier","Confirm the type and save the starting value in your case."],[GitCompare,"Check each link","Open its sources and see which links depend on one record."],[Database,"Verify and report","Check record integrity and keep uncertain leads separate in the report."]].map(([Icon,title,body])=><li key={title}>
+          <Icon className="mb-3 text-violet-300"/><h2 className="font-semibold">{title}</h2><p className="mt-1 text-sm text-slate-400">{body}</p>
+        </li>)}
+      </ol>
+      <InvestigationFormModal open={createModalOpen} mode="create" onClose={()=>setCreateModalOpen(false)} onSubmit={handleCreateInvestigation}/>
+    </div>;
+  }
+
   const columns = [
     {
       key: "case_reference",
@@ -203,6 +224,7 @@ export function OverviewPage() {
         badge={user?.role === "ADMIN" ? "Live · Global Scope" : "Live · Case-Scoped"}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link to="/review" className="rounded-xl border border-violet-400/40 px-4 py-3 text-sm font-medium text-violet-200">Case review</Link>
             <button
               type="button"
               onClick={loadOverview}

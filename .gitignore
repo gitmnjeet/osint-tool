@@ -46,3 +46,6 @@ Thumbs.db
 
 # Runtime logs
 *.log
+
+# Per-installation session secret
+.local-secret

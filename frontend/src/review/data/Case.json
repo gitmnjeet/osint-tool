@@ -1,0 +1,589 @@
+{
+  "case_id": "TS-03",
+  "purpose": "Review a fictional scholarship notice. The file is a training marker.",
+  "status": "Offline training draft",
+  "findings": [
+    {
+      "id": "F01",
+      "a": "desk",
+      "relation": "notice lists",
+      "b": "url",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "Verified only as text in this notice. No ownership or identity conclusion.",
+      "evidence": {
+        "E01": "/url"
+      },
+      "families": [
+        "bulletin"
+      ],
+      "subject": "Nila Desk",
+      "object": "https://apply.nila.example/grant"
+    },
+    {
+      "id": "F02",
+      "a": "desk",
+      "relation": "notice lists",
+      "b": "phone",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "Verified only as text in this notice. No ownership or identity conclusion.",
+      "evidence": {
+        "E01": "/phone"
+      },
+      "families": [
+        "bulletin"
+      ],
+      "subject": "Nila Desk",
+      "object": "+12025550147"
+    },
+    {
+      "id": "F03",
+      "a": "desk",
+      "relation": "notice lists",
+      "b": "mail",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "Verified only as text in this notice. No ownership or identity conclusion.",
+      "evidence": {
+        "E01": "/email"
+      },
+      "families": [
+        "bulletin"
+      ],
+      "subject": "Nila Desk",
+      "object": "help@nila.example"
+    },
+    {
+      "id": "F04",
+      "a": "desk",
+      "relation": "notice lists",
+      "b": "person",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "Verified only as text in this notice. No ownership or identity conclusion.",
+      "evidence": {
+        "E01": "/liaison"
+      },
+      "families": [
+        "bulletin"
+      ],
+      "subject": "Nila Desk",
+      "object": "Mira (fictional)"
+    },
+    {
+      "id": "F05",
+      "a": "desk",
+      "relation": "notice lists",
+      "b": "package",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "Verified only as text in this notice. No ownership or identity conclusion.",
+      "evidence": {
+        "E01": "/package"
+      },
+      "families": [
+        "bulletin"
+      ],
+      "subject": "Nila Desk",
+      "object": "org.example.nila"
+    },
+    {
+      "id": "F06",
+      "a": "code",
+      "relation": "claims website",
+      "b": "site",
+      "label": "Unverified lead",
+      "rule": "demo-1/assertion",
+      "reason": "A profile can claim any website. A copy adds no independent support.",
+      "evidence": {
+        "E02": "/website",
+        "E03": "/website"
+      },
+      "families": [
+        "profile"
+      ],
+      "subject": "Code/nila-grants",
+      "object": "https://apply.nila.example/grant"
+    },
+    {
+      "id": "F07",
+      "a": "code",
+      "relation": "lists same URL as",
+      "b": "desk",
+      "label": "Matching indicator",
+      "rule": "demo-1/exact-url",
+      "reason": "Two origins publish the identical full URL. The profile and its mirror count once. Control is unresolved.",
+      "evidence": {
+        "E01": "/url",
+        "E02": "/website",
+        "E03": "/website"
+      },
+      "families": [
+        "bulletin",
+        "profile"
+      ],
+      "subject": "Code/nila-grants",
+      "object": "Nila Desk"
+    },
+    {
+      "id": "F08",
+      "a": "host",
+      "relation": "had address",
+      "b": "ip",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "Scoped to the saved answer at collection time.",
+      "evidence": {
+        "E04": "/address"
+      },
+      "families": [
+        "dns"
+      ],
+      "subject": "apply.nila.example",
+      "object": "192.0.2.44"
+    },
+    {
+      "id": "F09",
+      "a": "url",
+      "relation": "has host",
+      "b": "host",
+      "label": "Verified information",
+      "rule": "demo-1/parse",
+      "reason": "The host is present in the saved URL.",
+      "evidence": {
+        "E01": "/url"
+      },
+      "families": [
+        "bulletin"
+      ],
+      "subject": "https://apply.nila.example/grant",
+      "object": "apply.nila.example"
+    },
+    {
+      "id": "F10",
+      "a": "cafe",
+      "relation": "had address",
+      "b": "ip",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "A separate saved DNS answer.",
+      "evidence": {
+        "E05": "/address"
+      },
+      "families": [
+        "dns"
+      ],
+      "subject": "cafe.example",
+      "object": "192.0.2.44"
+    },
+    {
+      "id": "F11",
+      "a": "host",
+      "relation": "shares hosting with",
+      "b": "cafe",
+      "label": "Unverified lead",
+      "rule": "demo-1/shared-ip",
+      "reason": "The saved DNS records for apply.nila.example and cafe.example both list 192.0.2.44.",
+      "evidence": {
+        "E04": "/address",
+        "E05": "/address"
+      },
+      "families": [
+        "dns"
+      ],
+      "subject": "apply.nila.example",
+      "object": "cafe.example"
+    },
+    {
+      "id": "F12",
+      "a": "package",
+      "relation": "catalogue lists",
+      "b": "hash",
+      "label": "Verified information",
+      "rule": "demo-1/observed",
+      "reason": "A simulated row for a training marker only.",
+      "evidence": {
+        "E06": "/sha256"
+      },
+      "families": [
+        "catalogue"
+      ],
+      "subject": "org.example.nila",
+      "object": "2be5a483b0549171332d315af9314cfa588b2834868bb627fa5c2468d0f36f7b"
+    },
+    {
+      "id": "F13",
+      "a": "file",
+      "relation": "digest matches",
+      "b": "package",
+      "label": "Matching indicator",
+      "rule": "demo-1/hash-match",
+      "reason": "The text marker matches the simulated digest. This tests equality only. No APK was parsed.",
+      "evidence": {
+        "E06": "/sha256",
+        "E07": "/text"
+      },
+      "families": [
+        "catalogue",
+        "lab"
+      ],
+      "subject": "training.txt",
+      "object": "org.example.nila"
+    },
+    {
+      "id": "F14",
+      "a": "code",
+      "relation": "shares handle with",
+      "b": "social",
+      "label": "Unverified lead",
+      "rule": "demo-1/name-only",
+      "reason": "The two service accounts remain distinct. A reused handle is weak evidence.",
+      "evidence": {
+        "E02": "/handle",
+        "E03": "/handle",
+        "E08": "/handle"
+      },
+      "families": [
+        "profile",
+        "social"
+      ],
+      "subject": "Code/nila-grants",
+      "object": "Social/nila-grants"
+    }
+  ],
+  "sources": [
+    {
+      "case_id": "TS-03",
+      "seq": 1,
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E01",
+      "source": "notice",
+      "family": "bulletin",
+      "source_url": "https://board.example/grants/03",
+      "parameters": {
+        "notice": "03"
+      },
+      "collected_utc": "2026-12-01T10:01:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "965953951dbfea1b7e18d7a2cca3806cab9cae9daf0d664bd9fa4b919bb2e635",
+      "entry_hash": "437454c19b566fe539f3c047e256c625e89701ded3027e4ab370d5a0bb805c6e",
+      "body": {
+        "issuer": "Nila Desk",
+        "url": "https://apply.nila.example/grant",
+        "phone": "+1 202 555 0147",
+        "email": "help@nila.example",
+        "liaison": "Mira (fictional)",
+        "package": "org.example.nila"
+      },
+      "digest": "0a37bf4f7137bcc1dd850b19665023bbf11613691fb18e5b462bd5e0ea744582"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 2,
+      "previous_hash": "437454c19b566fe539f3c047e256c625e89701ded3027e4ab370d5a0bb805c6e",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E02",
+      "source": "public_profile",
+      "family": "profile",
+      "source_url": "https://code.example/nila-grants",
+      "parameters": {
+        "handle": "nila-grants"
+      },
+      "collected_utc": "2026-12-01T10:02:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "c5ecc07442156efcbbd1cfd3dc76b6746078cd8d58821fe741bfb791882535fc",
+      "entry_hash": "459d984b87e6716848b4504a35cddf1ecd783e7120fe79cd7cce73355c06e113",
+      "body": {
+        "platform": "Code",
+        "handle": "nila-grants",
+        "website": "https://apply.nila.example/grant"
+      },
+      "digest": "4b92071095b826bc51b3ca1081d955911751ded3fd35cfb5d6ca448bafef7f4e"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 3,
+      "previous_hash": "459d984b87e6716848b4504a35cddf1ecd783e7120fe79cd7cce73355c06e113",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E03",
+      "source": "profile_mirror",
+      "family": "profile",
+      "source_url": "https://archive.example/cards/23",
+      "parameters": {
+        "card": "23"
+      },
+      "collected_utc": "2026-12-01T10:03:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "09e9245753ae7e4265ec23a4a2c293e3e553a5606796b8d818eb8697980061c7",
+      "entry_hash": "6545963f6aae00b9b949f714dd6cde38aa1c3438e3c21e6eb0cf8634e9ec5662",
+      "body": {
+        "platform": "Code",
+        "handle": "nila-grants",
+        "website": "https://apply.nila.example/grant",
+        "copied_from": "E02"
+      },
+      "digest": "680f3799ec966567897f8cc00a1f09b4c0c62fe47732e002f33b703c3c166a4d"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 4,
+      "previous_hash": "6545963f6aae00b9b949f714dd6cde38aa1c3438e3c21e6eb0cf8634e9ec5662",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E04",
+      "source": "dns_record",
+      "family": "dns",
+      "source_url": "https://resolver.example/record/41",
+      "parameters": {
+        "host": "apply.nila.example",
+        "type": "A"
+      },
+      "collected_utc": "2026-12-01T10:04:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "921217cedae135dcb2667ebdc29614dfb4bc818f65561e817ed3843b711111b2",
+      "entry_hash": "5641f83e5632170f2bc41da74b9eba3192a8458183d3d2f3028676bc41037d01",
+      "body": {
+        "host": "apply.nila.example",
+        "address": "192.0.2.44"
+      },
+      "digest": "3fcb798d031bff2d047e94e2b963089a45604e16f428f28b2a64ec749d822604"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 5,
+      "previous_hash": "5641f83e5632170f2bc41da74b9eba3192a8458183d3d2f3028676bc41037d01",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E05",
+      "source": "dns_record",
+      "family": "dns",
+      "source_url": "https://resolver.example/record/42",
+      "parameters": {
+        "host": "cafe.example",
+        "type": "A"
+      },
+      "collected_utc": "2026-12-01T10:05:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "64bc95b2d6cc0e77c65dc2a0c6be5b0e2e27a9499a89e69d0484277d24adda68",
+      "entry_hash": "fbfea3bc2d621ae20b68ea520ed9b0f5712f137f7e783156732a38810b4e2553",
+      "body": {
+        "host": "cafe.example",
+        "address": "192.0.2.44"
+      },
+      "digest": "970d828f120ef6d8bd72a4e6d61abfdf5c3cf234845d32727ce588205c3718e4"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 6,
+      "previous_hash": "fbfea3bc2d621ae20b68ea520ed9b0f5712f137f7e783156732a38810b4e2553",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E06",
+      "source": "catalogue",
+      "family": "catalogue",
+      "source_url": "https://catalogue.example/app/21",
+      "parameters": {
+        "package": "org.example.nila"
+      },
+      "collected_utc": "2026-12-01T10:06:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "36186ed3cce17087e71cbd0028cb038d8cb5dd58781a00ff302bcae2d9deec18",
+      "entry_hash": "aac76f1c52b49d4f36395da348521d02854f9d95d4d4aec69a9995ca80dea98e",
+      "body": {
+        "package": "org.example.nila",
+        "version": "2.1",
+        "sha256": "2be5a483b0549171332d315af9314cfa588b2834868bb627fa5c2468d0f36f7b"
+      },
+      "digest": "1d945f4c7c3fb9ac4cdde54bed234bd1a0cee189e5727c1b3503ba8433ab8333"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 7,
+      "previous_hash": "aac76f1c52b49d4f36395da348521d02854f9d95d4d4aec69a9995ca80dea98e",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E07",
+      "source": "lab_marker",
+      "family": "lab",
+      "source_url": "urn:fixture:TS-03:marker",
+      "parameters": {
+        "name": "training.txt",
+        "algorithm": "sha256"
+      },
+      "collected_utc": "2026-12-01T10:07:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "d3308960f325d0dca88bd57a5d1b9428475805ebcfee55a55188962237b9fbd0",
+      "entry_hash": "b99daa8c97714927bf23836c2efc83fcaf39b4989615a6991d077f8b156bbca6",
+      "body": {
+        "text": "Training marker for Nila 2.1. This is text, not an APK."
+      },
+      "digest": "24994c9d9409b1480657435ea2cc90b8abc9e639893d41ba4674584cd1f20b97"
+    },
+    {
+      "case_id": "TS-03",
+      "seq": 8,
+      "previous_hash": "b99daa8c97714927bf23836c2efc83fcaf39b4989615a6991d077f8b156bbca6",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E08",
+      "source": "social_card",
+      "family": "social",
+      "source_url": "https://social.example/nila-grants",
+      "parameters": {
+        "profile": "nila-grants"
+      },
+      "collected_utc": "2026-12-01T10:08:00Z",
+      "event_utc": null,
+      "status": "ok",
+      "connector_version": "fixture/1",
+      "raw_sha256": "fda55710c49816fdf847067b3109e7d20e1f1dfb197a9b9cb3b13d9cc79b6369",
+      "entry_hash": "48c6cfaff2154b5a5772ced5dd477812ab0d32c9d25b0fcbe50dc93d6ac16b56",
+      "body": {
+        "platform": "Social",
+        "handle": "nila-grants"
+      },
+      "digest": "876737a67bf5b190e02b1eac8bcad04a7fce3c2d5c834edf525949ec5c09915e"
+    }
+  ],
+  "gaps": [
+    {
+      "case_id": "TS-03",
+      "seq": 9,
+      "previous_hash": "48c6cfaff2154b5a5772ced5dd477812ab0d32c9d25b0fcbe50dc93d6ac16b56",
+      "actor": "A",
+      "purpose": "Review the synthetic scholarship notice",
+      "seed": "url",
+      "id": "E09",
+      "source": "registration",
+      "family": "registry",
+      "source_url": "https://registry.example/lookup/03",
+      "parameters": {
+        "domain": "nila.example"
+      },
+      "collected_utc": "2026-12-01T10:09:00Z",
+      "event_utc": null,
+      "status": "429",
+      "connector_version": "fixture/1",
+      "raw_sha256": "b61d6dd68289e9e1e23befc73517b6cb05eb48ac16ba79920ca8b359ad7d3ab1",
+      "entry_hash": "20a54e6fe49115ae88d30be8098e8910dcd21183eb5bd585b062bcf494e31f2c",
+      "body": {
+        "error": "rate_limited",
+        "retry_after_seconds": 60
+      },
+      "digest": "6053575863ec22c8e63fa437414d7bc4dff04bbeb7e50348dca2e567528af817"
+    }
+  ],
+  "nodes": {
+    "desk": {
+      "id": "desk",
+      "kind": "organisation",
+      "value": "Nila Desk",
+      "title": "Nila Desk"
+    },
+    "url": {
+      "id": "url",
+      "kind": "url",
+      "value": "https://apply.nila.example/grant",
+      "title": "Application URL"
+    },
+    "phone": {
+      "id": "phone",
+      "kind": "phone",
+      "value": "+12025550147",
+      "title": "+1 202 555 0147"
+    },
+    "mail": {
+      "id": "mail",
+      "kind": "email",
+      "value": "help@nila.example",
+      "title": "help@nila.example"
+    },
+    "person": {
+      "id": "person",
+      "kind": "person_mention",
+      "value": "Mira (fictional)",
+      "title": "Mira (fictional)"
+    },
+    "package": {
+      "id": "package",
+      "kind": "package",
+      "value": "org.example.nila",
+      "title": "org.example.nila"
+    },
+    "code": {
+      "id": "code",
+      "kind": "account",
+      "value": "Code/nila-grants",
+      "title": "Code/nila-grants"
+    },
+    "site": {
+      "id": "site",
+      "kind": "profile_url",
+      "value": "https://apply.nila.example/grant",
+      "title": "Profile website"
+    },
+    "host": {
+      "id": "host",
+      "kind": "domain",
+      "value": "apply.nila.example",
+      "title": "apply.nila.example"
+    },
+    "ip": {
+      "id": "ip",
+      "kind": "ip",
+      "value": "192.0.2.44",
+      "title": "192.0.2.44"
+    },
+    "cafe": {
+      "id": "cafe",
+      "kind": "domain",
+      "value": "cafe.example",
+      "title": "cafe.example"
+    },
+    "hash": {
+      "id": "hash",
+      "kind": "file_sha256",
+      "value": "2be5a483b0549171332d315af9314cfa588b2834868bb627fa5c2468d0f36f7b",
+      "title": "2be5a483b054..."
+    },
+    "file": {
+      "id": "file",
+      "kind": "marker",
+      "value": "training.txt",
+      "title": "training.txt"
+    },
+    "social": {
+      "id": "social",
+      "kind": "account",
+      "value": "Social/nila-grants",
+      "title": "Social/nila-grants"
+    }
+  }
+}

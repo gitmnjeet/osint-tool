@@ -223,6 +223,9 @@ export function InvestigationDetailPage() {
         badge={investigation.status}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link to={`/review?investigationId=${investigation.id}`} className="ts-btn-primary inline-flex min-h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold">
+              Case review
+            </Link>
             <Link
               to={`/reports?investigationId=${investigation.id}`}
               className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#303039] bg-[#17151B] px-3.5 py-2 text-xs font-semibold text-[#F5F3F7] hover:border-[#8B5CF6]"
